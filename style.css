@@ -1,0 +1,267 @@
+:root {
+    --bg-color: #1a1a1a;
+    --panel-color: #2b2b2b;
+    --text-main: #e0e0e0;
+    --accent-gold: #ffc107;
+    --liquid-color: #aeff00; /* Neon Green standard */
+    --liquid-red: #ff3333;
+    --liquid-yellow: #ffcc00;
+    --glass-highlight: rgba(255, 255, 255, 0.2);
+    --border-metal: #444;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow: hidden;
+    user-select: none;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Splash Screen --- */
+#splash-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #111;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 0.5s;
+}
+
+.logo-circle {
+    width: 80px; height: 80px;
+    border: 4px solid var(--accent-gold);
+    border-radius: 50%;
+    margin-bottom: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+h1 { letter-spacing: 2px; margin: 0; font-size: 2.5rem; }
+.highlight { color: var(--accent-gold); }
+#splash-screen p { color: #666; font-size: 0.8rem; letter-spacing: 1px; margin-top: 10px; }
+
+/* --- Main Layout --- */
+#app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+#app-container.visible { opacity: 1; }
+.hidden { display: none !important; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: #111;
+    border-bottom: 1px solid var(--border-metal);
+}
+
+.status-bar span {
+    font-size: 0.7rem;
+    background: #333;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent-gold);
+    margin-right: 5px;
+}
+
+button {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- Readout --- */
+.readout-panel { text-align: center; margin-bottom: 10px; }
+.angle-display {
+    font-family: 'Courier New', monospace;
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--text-main);
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+.tolerance-label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    padding: 4px 12px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+/* Tolerance Colors */
+.status-green { color: var(--liquid-color); border: 1px solid var(--liquid-color); }
+.status-yellow { color: var(--liquid-yellow); border: 1px solid var(--liquid-yellow); }
+.status-red { color: var(--liquid-red); border: 1px solid var(--liquid-red); }
+
+/* --- Horizontal Bubble Level --- */
+.level-housing {
+    background: linear-gradient(180deg, #444, #222);
+    border: 1px solid #555;
+    border-radius: 8px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+    position: relative;
+}
+
+.horizontal {
+    width: 90%;
+    height: 60px;
+    padding: 5px;
+}
+
+.glass-tube {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.1) 100%);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0,0,0,1);
+}
+
+.marker-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2px;
+    background-color: rgba(0,0,0,0.7);
+    z-index: 2;
+}
+.center-left { left: calc(50% - 20px); }
+.center-right { left: calc(50% + 20px); }
+.left-limit { left: 10px; opacity: 0.5; }
+.right-limit { right: 10px; opacity: 0.5; }
+
+.bubble {
+    width: 40px; 
+    height: 80%;
+    background: radial-gradient(circle at 30% 30%, #fff, var(--liquid-color) 60%, #5a8a00 100%);
+    border-radius: 20px;
+    position: absolute;
+    top: 10%;
+    left: 50%; /* Starts center */
+    transform: translateX(-50%);
+    box-shadow: 0 0 15px var(--liquid-color);
+    z-index: 1;
+    /* Physics handled by JS */
+}
+
+/* --- Bullseye Level --- */
+.bullseye {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bullseye-glass {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #333 0%, #111 100%);
+    position: relative;
+    box-shadow: inset 0 0 20px #000;
+}
+
+.bullseye-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(0,0,0,0.6);
+    border-radius: 50%;
+    z-index: 2;
+}
+.inner { width: 30px; height: 30px; }
+.outer { width: 80px; height: 80px; }
+
+.crosshair {
+    position: absolute;
+    background: rgba(255,255,255,0.1);
+    z-index: 1;
+}
+.crosshair.vertical { width: 1px; height: 100%; left: 50%; }
+.crosshair.horizontal { height: 1px; width: 100%; top: 50%; }
+
+.bubble-round {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, var(--liquid-color) 60%);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%); /* Default center */
+    box-shadow: 0 0 10px var(--liquid-color);
+    z-index: 1;
+}
+
+/* --- Controls --- */
+.controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+}
+.control-btn {
+    padding: 15px 0;
+    font-weight: bold;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #444, #333);
+    border: 1px solid #555;
+    transition: all 0.2s;
+}
+.control-btn:active, .control-btn.active {
+    background: var(--accent-gold);
+    color: #000;
+    box-shadow: 0 0 10px var(--accent-gold);
+}
+
+/* --- Simulator --- */
+.simulator-panel {
+    background: #222;
+    border: 1px dashed #555;
+    padding: 15px;
+    width: 90%;
+    max-width: 400px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+.simulator-panel label { display: block; font-size: 0.8rem; margin-bottom: 5px; color: #888; }
+.simulator-panel input { width: 100%; margin-bottom: 10px; }
+.sim-note { font-size: 0.7rem; color: #ff9900; }
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* RTL Support */
+body[dir="rtl"] { direction: rtl; }
+/* מסתיר את הסימולטור רק אם המכשיר קטן (טלפון) */
+@media (max-width: 600px) {
+    #desktop-simulator {
+        display: none;
+    }
+}
